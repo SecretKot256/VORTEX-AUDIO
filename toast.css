@@ -35,6 +35,28 @@
     pointer-events: auto;
 }
 
+.toast-close {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.toast-close:hover {
+    background: rgba(255,255,255,0.3);
+}
+
 .toast.show {
     transform: translateY(0);
     opacity: 1;
