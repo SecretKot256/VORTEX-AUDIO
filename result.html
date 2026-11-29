@@ -249,6 +249,7 @@ function animateCards() {
                         ? `<div class="popup-bad">⚠️ Найдено: <strong>${bad.join(', ')}</strong></div>`
                         : `<div class="popup-clean">✅ Нецензурных слов нет</div>`}
                     <button class="popup-btn" onclick="showFullLyrics()">📄 Показать текст</button>
+                    <button id="cleanerBtn" class="submit-btn" style="margin-bottom: 15px; font-size: 14px; padding: 10px 20px;">🧹 Очистить от матов</button>
                     <button class="popup-btn blue" onclick="translateLyrics()">🌐 Перевести</button>
                 `;
             }
@@ -284,6 +285,26 @@ function animateCards() {
         document.getElementById('popupOverlay').addEventListener('click', function(e) {
             if (e.target === this) closePopup();
         });
+
+        // Vortex Cleaner
+const cleanerBtn = document.getElementById('cleanerBtn');
+let isCleanMode = false;
+
+if (cleanerBtn) {
+    cleanerBtn.addEventListener('click', () => {
+        isCleanMode = !isCleanMode;
+        // Предполагается, что у тебя есть элемент, куда выводится текст (например, lyricsText)
+        const lyricsElement = document.getElementById('lyricsText'); // Укажи свой ID, если он другой
+        
+        if (isCleanMode) {
+            lyricsElement.textContent = data.clean_lyrics; // Показываем чистый
+            cleanerBtn.textContent = '🔥 Вернуть оригинал';
+        } else {
+            lyricsElement.textContent = data.lyrics; // Показываем оригинал
+            cleanerBtn.textContent = '🧹 Очистить от матов';
+        }
+    });
+}
 
         // ===== ПОКАЗ ТЕКСТА =====
         function showFullLyrics() {

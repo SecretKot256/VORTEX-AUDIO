@@ -248,6 +248,20 @@ def analyze_lyrics(lyrics):
         return {"status": "clean", "verdict": "Чисто", "is_clean": True, "bad_words": []}
     return {"status": "dirty", "verdict": "Грязь", "is_clean": False, "bad_words": bad}
 
+def clean_lyrics_bad_words(lyrics, bad_words_list):
+    if not lyrics:
+        return ""
+    # Создаем регулярное выражение из списка матов, чтобы искать целые слова
+    # \b означает границу слова, чтобы не заменять маты внутри других слов
+    pattern = re.compile(r'\b(' + '|'.join(re.escape(word) for word in bad_words_list) + r')\b', re.IGNORECASE)
+    
+    # Заменяем найденные слова на звездочки
+    def replace_with_stars(match):
+        word = match.group(0)
+        return '*' * len(word)
+        
+    return pattern.sub(replace_with_stars, lyrics)
+
 # ===== API АУТЕНТИФИКАЦИИ =====
 @app.route('/api/register', methods=['POST'])
 def register():
@@ -412,11 +426,18 @@ def check_by_id():
             users[username]['songs_checked'] = users[username].get('songs_checked', 0) + 1
             save_users(users)
 
+# Создаем очищенную версию текста для Vortex Cleaner
+    if analysis['bad_words']:
+        clean_text = clean_lyrics_bad_words(song['lyrics'], analysis['bad_words'])
+    else:
+        clean_text = song['lyrics']
+
     return jsonify({
         "success": True,
         "title": song['title'],
         "artists": [song['artist']],
         "lyrics": song['lyrics'],
+        "clean_lyrics": clean_text,
         "cover_url": get_cover_from_itunes(song['title'], song['artist']),
         "source": source_used,
         "lyrics_analysis": analysis,
