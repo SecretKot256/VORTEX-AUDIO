@@ -100,7 +100,8 @@ async function selectSong(song) {
         const result = await response.json();
 
         if (result.success) {
-            window.location.href = 'result.html?data=' + encodeURIComponent(JSON.stringify(result));
+            sessionStorage.setItem('vortex_result_data', JSON.stringify(result));
+            window.location.href = 'result.html';
         } else {
             showToast(result.message || 'Не удалось загрузить текст', 'error');
         }

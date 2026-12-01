@@ -127,9 +127,9 @@
 </div>
 
     <script>
-        // ===== ДАННЫЕ ИЗ URL =====
-        const params = new URLSearchParams(window.location.search);
-        const data = JSON.parse(decodeURIComponent(params.get('data') || '{}'));
+// ===== ДАННЫЕ ИЗ SESSION STORAGE =====
+const data = JSON.parse(sessionStorage.getItem('vortex_result_data') || '{}');
+sessionStorage.removeItem('vortex_result_data');
 
     // ===== ПОЧИНКА ДОСТИЖЕНИЙ =====
 if (data && data.lyrics_analysis) {
@@ -191,7 +191,16 @@ function animateCards() {
             document.getElementById('trackTitle').textContent = data.title || '—';
             document.getElementById('trackArtists').textContent = (data.artists || []).join(', ');
             document.getElementById('trackBadge').textContent = data.source === 'genius' ? 'Genius' : 'VORTEX';
-            document.getElementById('trackCover').style.backgroundImage = `url('${data.cover_url || 'cover.jpg'}')`;
+            const coverUrl = data.cover_url;
+            const coverElement = document.getElementById('trackCover');
+
+            if (coverUrl && coverUrl.startsWith('http')) {
+                coverElement.style.backgroundImage = `url('${coverUrl}')`;
+            } else {
+                // Если обложки нет, показываем красивую заглушку с нотами
+                coverElement.style.background = 'linear-gradient(135deg, #6C5CE7, #a78bfa)';
+                coverElement.innerHTML = '<span style="font-size: 30px;">🎵</span>';
+            }
 
             // 2. Текст
             const lyricsScore = data.lyrics_analysis?.score || 0;
@@ -242,16 +251,44 @@ function animateCards() {
             if (type === 'lyrics') {
                 title.textContent = '📝 Анализ текста';
                 const bad = data.lyrics_analysis?.bad_words || [];
+                // Сохраняем оригинальный текст для кнопки
+                const originalText = data.lyrics || 'Текст не найден';
+                
                 body.innerHTML = `
                     <div class="popup-score">${data.lyrics_analysis?.score || 0}/10</div>
                     <p class="popup-text">${data.lyrics_analysis?.verdict || '—'}</p>
                     ${bad.length > 0
                         ? `<div class="popup-bad">⚠️ Найдено: <strong>${bad.join(', ')}</strong></div>`
                         : `<div class="popup-clean">✅ Нецензурных слов нет</div>`}
-                    <button class="popup-btn" onclick="showFullLyrics()">📄 Показать текст</button>
-                    <button id="cleanerBtn" class="submit-btn" style="margin-bottom: 15px; font-size: 14px; padding: 10px 20px;">🧹 Очистить от матов</button>
+                    
+                    <!-- Контейнер для текста -->
+                    <div id="lyricsTextContainer" style="max-height: 200px; overflow-y: auto; margin-bottom: 15px; background: #111; padding: 10px; border-radius: 8px;">
+                        <div id="lyricsText">${originalText.replace(/\n/g, '<br>')}</div>
+                    </div>
+
+                    <button id="cleanerBtn" class="submit-btn" style="margin-bottom: 15px; font-size: 14px; padding: 10px 20px; width: 100%;">🧹 Очистить от матов</button>
                     <button class="popup-btn blue" onclick="translateLyrics()">🌐 Перевести</button>
                 `;
+
+                // Логика для кнопки очистки
+                const cleanerBtn = document.getElementById('cleanerBtn');
+                const lyricsDiv = document.getElementById('lyricsText');
+                let isClean = false;
+
+                if (cleanerBtn && lyricsDiv) {
+                    cleanerBtn.addEventListener('click', () => {
+                        isClean = !isClean;
+                        if (isClean) {
+                            // Берем clean_lyrics с сервера, если нет - ставим оригинал
+                            const cleanText = data.clean_lyrics || originalText;
+                            lyricsDiv.innerHTML = cleanText.replace(/\n/g, '<br>');
+                            cleanerBtn.textContent = '🔥 Вернуть оригинал';
+                        } else {
+                            lyricsDiv.innerHTML = originalText.replace(/\n/g, '<br>');
+                            cleanerBtn.textContent = '🧹 Очистить от матов';
+                        }
+                    });
+                }
             }
 
             if (type === 'beat') {
@@ -285,26 +322,6 @@ function animateCards() {
         document.getElementById('popupOverlay').addEventListener('click', function(e) {
             if (e.target === this) closePopup();
         });
-
-        // Vortex Cleaner
-const cleanerBtn = document.getElementById('cleanerBtn');
-let isCleanMode = false;
-
-if (cleanerBtn) {
-    cleanerBtn.addEventListener('click', () => {
-        isCleanMode = !isCleanMode;
-        // Предполагается, что у тебя есть элемент, куда выводится текст (например, lyricsText)
-        const lyricsElement = document.getElementById('lyricsText'); // Укажи свой ID, если он другой
-        
-        if (isCleanMode) {
-            lyricsElement.textContent = data.clean_lyrics; // Показываем чистый
-            cleanerBtn.textContent = '🔥 Вернуть оригинал';
-        } else {
-            lyricsElement.textContent = data.lyrics; // Показываем оригинал
-            cleanerBtn.textContent = '🧹 Очистить от матов';
-        }
-    });
-}
 
         // ===== ПОКАЗ ТЕКСТА =====
         function showFullLyrics() {
