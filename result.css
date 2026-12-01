@@ -713,6 +713,27 @@ body.light .partners-title {
     background: #444;
 }
 
+/* Стиль для кнопки очистки */
+#cleanerBtn {
+    background: #6C5CE7;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+#cleanerBtn:hover {
+    background: #7C6CF7;
+    transform: scale(1.02);
+}
+
 /* Светлая тема */
 body.light .listen-popup {
     background: #fff;
