@@ -734,6 +734,14 @@ body.light .partners-title {
     transform: scale(1.02);
 }
 
+.track-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px; /* Размер ноты */
+    color: #fff;
+}
+
 /* Светлая тема */
 body.light .listen-popup {
     background: #fff;
