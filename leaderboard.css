@@ -1,128 +1,139 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font-family: 'Geogrotesque Cyr', 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg, #0b0f1a, #1a0b2e);
-    color: #fff;
-    min-height: 100vh;
-    padding: 20px;
-}
+    font-family: 'Geogrotesque Cyr', sans-serif;
+        background: linear-gradient(135deg, #0b0f1a, #1a0b2e);
+            color: #fff;
+                min-height: 100vh;
+                    padding: 20px;
+                    }
 
-.back-btn {
-    position: fixed;
-    top: 20px; left: 20px;
-    padding: 10px 20px;
-    background: rgba(26,26,26,0.9);
-    border: 1px solid #333;
-    border-radius: 25px;
-    color: #ccc;
-    text-decoration: none;
-    font-size: 14px;
-    z-index: 10;
-}
+                    .back-btn {
+                        position: fixed; top: 20px; left: 20px;
+                            padding: 10px 20px; background: rgba(26,26,26,0.9);
+                                border: 1px solid #333; border-radius: 25px;
+                                    color: #ccc; text-decoration: none; font-size: 14px;
+                                        z-index: 100; transition: 0.2s;
+                                        }
+                                        .back-btn:hover { background: #6C5CE7; color: #fff; border-color: #6C5CE7; }
 
-.lb-header {
-    text-align: center;
-    font-size: 38px;
-    font-weight: 800;
-    padding: 60px 20px 30px;
-    letter-spacing: 2px;
-}
+                                        .leaderboard-wrapper {
+                                            max-width: 800px;
+                                                margin: 80px auto 40px;
+                                                    text-align: center;
+                                                    }
 
-.lb-controls {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-}
+                                                    .lb-title { font-size: 36px; margin-bottom: 10px; }
+                                                    .lb-sub { color: #888; font-size: 14px; margin-bottom: 30px; }
 
-.lb-filter-btn, .lb-sort-btn {
-    padding: 12px 24px;
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 25px;
-    color: #ddd;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
+                                                    /* Вкладки */
+                                                    .lb-tabs {
+                                                        display: flex;
+                                                            justify-content: center;
+                                                                gap: 10px;
+                                                                    margin-bottom: 30px;
+                                                                        flex-wrap: wrap;
+                                                                        }
 
-.lb-filter-btn:hover, .lb-sort-btn:hover {
-    background: #6C5CE7;
-    border-color: #6C5CE7;
-}
+                                                                        .lb-tab {
+                                                                            padding: 10px 20px;
+                                                                                background: #1a1a1a;
+                                                                                    border: 1px solid #333;
+                                                                                        border-radius: 20px;
+                                                                                            color: #aaa;
+                                                                                                cursor: pointer;
+                                                                                                    transition: 0.2s;
+                                                                                                        font-size: 14px;
+                                                                                                            font-weight: 600;
+                                                                                                            }
+                                                                                                            .lb-tab:hover { border-color: #6C5CE7; }
+                                                                                                            .lb-tab.active { background: #6C5CE7; color: #fff; border-color: #6C5CE7; }
 
-.lb-popup {
-    display: none;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1a1a1a;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 10px;
-    z-index: 20;
-    flex-direction: column;
-    gap: 4px;
-}
+                                                                                                            /* Контейнер лидеров */
+                                                                                                            .lb-container {
+                                                                                                                background: #141414;
+                                                                                                                    border: 1px solid #333;
+                                                                                                                        border-radius: 24px;
+                                                                                                                            padding: 20px;
+                                                                                                                                min-height: 400px;
+                                                                                                                                    text-align: left;
+                                                                                                                                    }
 
-.lb-popup.show {
-    display: flex;
-}
+                                                                                                                                    .lb-loading {
+                                                                                                                                        text-align: center;
+                                                                                                                                            padding: 50px;
+                                                                                                                                                color: #888;
+                                                                                                                                                }
 
-.lb-popup button {
-    padding: 10px 18px;
-    background: transparent;
-    border: none;
-    color: #ddd;
-    font-size: 14px;
-    cursor: pointer;
-    text-align: left;
-    border-radius: 8px;
-    white-space: nowrap;
-}
+                                                                                                                                                /* Карточка лидера */
+                                                                                                                                                .leader-card {
+                                                                                                                                                    display: flex;
+                                                                                                                                                        align-items: center;
+                                                                                                                                                            gap: 15px;
+                                                                                                                                                                padding: 15px;
+                                                                                                                                                                    background: #1a1a1a;
+                                                                                                                                                                        border: 1px solid #222;
+                                                                                                                                                                            border-radius: 16px;
+                                                                                                                                                                                margin-bottom: 10px;
+                                                                                                                                                                                    transition: 0.2s;
+                                                                                                                                                                                        animation: slideIn 0.3s ease forwards;
+                                                                                                                                                                                            opacity: 0;
+                                                                                                                                                                                                transform: translateY(10px);
+                                                                                                                                                                                                }
 
-.lb-popup button:hover {
-    background: #252525;
-}
+                                                                                                                                                                                                @keyframes slideIn {
+                                                                                                                                                                                                    to { opacity: 1; transform: translateY(0); }
+                                                                                                                                                                                                    }
 
-.lb-table {
-    max-width: 600px;
-    margin: 0 auto;
-    width: 100%;
-    border-collapse: collapse;
-}
+                                                                                                                                                                                                    .leader-card:hover {
+                                                                                                                                                                                                        border-color: #6C5CE7;
+                                                                                                                                                                                                            transform: translateX(5px);
+                                                                                                                                                                                                                background: #1f1f1f;
+                                                                                                                                                                                                                }
 
-.lb-table th {
-    text-align: left;
-    padding: 12px 16px;
-    font-size: 12px;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-bottom: 1px solid #222;
-}
+                                                                                                                                                                                                                /* Топ-3 стили */
+                                                                                                                                                                                                                .leader-card:nth-child(1) { border-color: #FFD700; background: rgba(255, 215, 0, 0.05); } /* Золото */
+                                                                                                                                                                                                                .leader-card:nth-child(2) { border-color: #C0C0C0; background: rgba(192, 192, 192, 0.05); } /* Серебро */
+                                                                                                                                                                                                                .leader-card:nth-child(3) { border-color: #CD7F32; background: rgba(205, 127, 50, 0.05); } /* Бронза */
 
-.lb-table td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #1a1a1a;
-    font-size: 15px;
-}
+                                                                                                                                                                                                                .leader-rank {
+                                                                                                                                                                                                                    font-size: 20px;
+                                                                                                                                                                                                                        font-weight: 800;
+                                                                                                                                                                                                                            color: #666;
+                                                                                                                                                                                                                                width: 40px;
+                                                                                                                                                                                                                                    text-align: center;
+                                                                                                                                                                                                                                    }
 
-.lb-table tr:hover td {
-    background: rgba(108,92,231,0.05);
-}
+                                                                                                                                                                                                                                    .leader-card:nth-child(1) .leader-rank { color: #FFD700; }
+                                                                                                                                                                                                                                    .leader-card:nth-child(2) .leader-rank { color: #C0C0C0; }
+                                                                                                                                                                                                                                    .leader-card:nth-child(3) .leader-rank { color: #CD7F32; }
 
-.lb-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    vertical-align: middle;
-    margin-right: 8px;
-}
+                                                                                                                                                                                                                                    .leader-avatar {
+                                                                                                                                                                                                                                        width: 50px;
+                                                                                                                                                                                                                                            height: 50px;
+                                                                                                                                                                                                                                                border-radius: 50%;
+                                                                                                                                                                                                                                                    background: #333;
+                                                                                                                                                                                                                                                        object-fit: cover;
+                                                                                                                                                                                                                                                        }
 
-@media (max-width: 768px) {
-    .lb-header { font-size: 26px; }
-    .lb-table th, .lb-table td { padding: 10px 12px; font-size: 13px; }
-}
+                                                                                                                                                                                                                                                        .leader-info {
+                                                                                                                                                                                                                                                            flex: 1;
+                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                            .leader-name {
+                                                                                                                                                                                                                                                                font-size: 16px;
+                                                                                                                                                                                                                                                                    font-weight: 700;
+                                                                                                                                                                                                                                                                        color: #fff;
+                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                        .leader-stats {
+                                                                                                                                                                                                                                                                            font-size: 13px;
+                                                                                                                                                                                                                                                                                color: #888;
+                                                                                                                                                                                                                                                                                    margin-top: 4px;
+                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                    .leader-value {
+                                                                                                                                                                                                                                                                                        font-size: 20px;
+                                                                                                                                                                                                                                                                                            font-weight: 800;
+                                                                                                                                                                                                                                                                                                color: #6C5CE7;
+                                                                                                                                                                                                                                                                                                }
