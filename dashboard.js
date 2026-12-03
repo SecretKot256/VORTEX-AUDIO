@@ -640,6 +640,19 @@ function checkRadioAccess() {
     }
 }
 
+function switchProfileTab(tab, event) {
+        document.querySelectorAll('.profile-tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.profile-tab').forEach(el => {
+                    el.classList.remove('active');
+                            el.style.background = '#333';
+                                });
+                                    document.getElementById('tab-' + tab).style.display = 'block';
+                                        if (event && event.target) {
+                                                event.target.classList.add('active');
+                                                        event.target.style.background = '#6C5CE7';
+                                                            }
+                                                            }
+
 // ========== ЗАПУСК ==========
 userData.cleanCount = parseInt(localStorage.getItem('vortex_clean') || '0');
 userData.dirtyCount = parseInt(localStorage.getItem('vortex_dirty') || '0');
