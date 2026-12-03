@@ -444,6 +444,28 @@ function runAiAnalysis() {
         resultDiv.innerHTML = '❌ Сервер недоступен';
     });
 }
+
+function votePUK() {
+        // Анимация "пука"
+            const btn = event.target.closest('button');
+                btn.style.transform = 'scale(0.9)';
+                    setTimeout(() => btn.style.transform = 'scale(1)', 150);
+                        
+                            // Звук (имитация пука через вибрацию и звук системы)
+                                if (navigator.vibrate) navigator.vibrate([50, 30, 50]); 
+                                    
+                                        }
+
+                                        function voteCLAP() {
+                                            // Анимация хлопка
+                                                const btn = event.target.closest('button');
+                                                    btn.style.transform = 'scale(1.1)';
+                                                        setTimeout(() => btn.style.transform = 'scale(1)', 150);
+                                                            
+                                                                // Вибрация (как хлопок)
+                                                                    if (navigator.vibrate) navigator.vibrate(100);
+                                                                        
+                                                                            }
     </script>
     <script src="toast.js"></script>
 </body>
