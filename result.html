@@ -446,27 +446,38 @@ function runAiAnalysis() {
 }
 
 function votePUK() {
-        // Анимация "пука"
-            const btn = event.target.closest('button');
-                btn.style.transform = 'scale(0.9)';
-                    setTimeout(() => btn.style.transform = 'scale(1)', 150);
-                        
-                            // Звук (имитация пука через вибрацию и звук системы)
-                                if (navigator.vibrate) navigator.vibrate([50, 30, 50]); 
-                                    
-                                        }
+    // Анимация
+    const btn = event.target.closest('button');
+    if (btn) {
+        btn.style.transform = 'scale(0.9)';
+        setTimeout(() => btn.style.transform = 'scale(1)', 150);
+    }
+    
+    // Сохраняем голос
+    let puks = parseInt(localStorage.getItem('vortex_puks') || '0');
+    localStorage.setItem('vortex_puks', puks + 1);
+    
+    if (navigator.vibrate) navigator.vibrate([50, 30, 50]); 
+    showToast('💨 Пук! Голос засчитан!', 'warning');
+}
 
-                                        function voteCLAP() {
-                                            // Анимация хлопка
-                                                const btn = event.target.closest('button');
-                                                    btn.style.transform = 'scale(1.1)';
-                                                        setTimeout(() => btn.style.transform = 'scale(1)', 150);
-                                                            
-                                                                // Вибрация (как хлопок)
-                                                                    if (navigator.vibrate) navigator.vibrate(100);
-                                                                        
-                                                                            }
+function voteCLAP() {
+    // Анимация
+    const btn = event.target.closest('button');
+    if (btn) {
+        btn.style.transform = 'scale(1.1)';
+        setTimeout(() => btn.style.transform = 'scale(1)', 150);
+    }
+    
+    // Сохраняем голос
+    let claps = parseInt(localStorage.getItem('vortex_claps') || '0');
+    localStorage.setItem('vortex_claps', claps + 1);
+    
+    if (navigator.vibrate) navigator.vibrate(100);
+    showToast('👏 Хлоп-хлоп! Голос засчитан!', 'success');
+}
     </script>
+    
     <script src="toast.js"></script>
 </body>
 </html>
