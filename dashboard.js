@@ -566,6 +566,19 @@ async function syncAchievementsToServer() {
     }
 }
 
+// ===== ГОРЯЧИЕ КЛАВИШИ =====
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+            const trackInput = document.getElementById('trackInputName');
+                    const artistInput = document.getElementById('artistInputName');
+                            
+                                    if (document.activeElement === trackInput || document.activeElement === artistInput) {
+                                                e.preventDefault();
+                                                            tryCheckTrack();
+                                                                    }
+                                                                        }
+                                                                        });
+
 // ========== ЗАПУСК ==========
 loadUser();
 syncAchievementsToServer();

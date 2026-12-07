@@ -233,6 +233,11 @@ function animateCards() {
             document.getElementById('overallVerdict').textContent = data.overall?.verdict || '—';
             document.getElementById('overallMood').textContent = data.overall?.mood || '';
             colorCircle('overallCircle', overallScore);
+            // Конфетти и дудочка на 10/10
+            if (overallScore === 10) {
+                playTootSound();
+                createConfetti();
+            }
         }
 
         function colorCircle(id, score) {
@@ -482,6 +487,35 @@ async function voteCLAP() {
         }).catch(e => console.log('Ошибка отправки хлопка:', e));
     }
 }
+
+function playTootSound() {
+        const audio = new Audio('https://www.myinstants.com/media/sounds/party-horn.mp3');
+            audio.volume = 0.5;
+                audio.play().catch(e => console.log('Звук не проигрался'));
+                }
+
+                function createConfetti() {
+                    for (let i = 0; i < 50; i++) {
+                            const conf = document.createElement('div');
+                                    conf.style.position = 'fixed';
+                                            conf.style.width = '10px';
+                                                    conf.style.height = '10px';
+                                                            conf.style.backgroundColor = ['#6C5CE7', '#4CAF50', '#e74c3c', '#ffd700'][Math.floor(Math.random() * 4)];
+                                                                    conf.style.left = Math.random() * 100 + 'vw';
+                                                                            conf.style.top = '-10px';
+                                                                                    conf.style.zIndex = '9999';
+                                                                                            conf.style.borderRadius = '50%';
+                                                                                                    conf.style.transition = 'transform 3s linear, opacity 3s linear';
+                                                                                                            document.body.appendChild(conf);
+                                                                                                                    
+                                                                                                                            setTimeout(() => {
+                                                                                                                                        conf.style.transform = `translateY(100vh) rotate(${Math.random() * 360}deg)`;
+                                                                                                                                                    conf.style.opacity = '0';
+                                                                                                                                                            }, 10);
+                                                                                                                                                                    
+                                                                                                                                                                            setTimeout(() => conf.remove(), 3000);
+                                                                                                                                                                                }
+                                                                                                                                                                                }
     </script>
 
     <script src="toast.js"></script>
