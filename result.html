@@ -446,51 +446,62 @@ function runAiAnalysis() {
         }
     })
     .catch(() => {
-        resultDiv.innerHTML = '❌ Сервер недоступен';
+        resultDiv.innerHTML = 'Сервер недоступен';
     });
 }
 
-async function votePUK() {
-    const btn = event.target.closest('button');
-    if (btn) {
-        btn.style.transform = 'scale(0.9)';
-        setTimeout(() => btn.style.transform = 'scale(1)', 150);
-    }
-    if (navigator.vibrate) navigator.vibrate([50, 30, 50]); 
+function votePUK() {
+        const btn = event.target.closest('button');
+            if (btn) {
+                    btn.style.transform = 'scale(0.9)';
+                            setTimeout(() => btn.style.transform = 'scale(1)', 150);
+                                }
+                                    
+                                        let puks = parseInt(localStorage.getItem('vortex_puks') || '0');
+                                            localStorage.setItem('vortex_puks', puks + 1);
+                                                
+                                                    // Отправляем на сервер
+                                                        const username = localStorage.getItem('vortex_logged_user');
+                                                            if (username) {
+                                                                    fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/stats', {
+                                                                                method: 'POST',
+                                                                                            headers: { 'Content-Type': 'application/json' },
+                                                                                                        body: JSON.stringify({ username: username, stats: { puks: 1, claps: 0 } })
+                                                                                                                }).catch(e => console.log('Сервер спит'));
+                                                                                                                    }
+                                                                                                                        
+                                                                                                                            if (navigator.vibrate) navigator.vibrate([50, 30, 50]); 
+                                                                                                                                showToast('💨 Пук! Голос засчитан!', 'warning');
+                                                                                                                                }
 
-    // Сохраняем на сервер
-    const username = localStorage.getItem('vortex_logged_user');
-    if (username) {
-        fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/stats', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: username, stats: { puks: 1 } })
-        }).catch(e => console.log('Ошибка отправки пука:', e));
-    }
-}
-
-async function voteCLAP() {
-    const btn = event.target.closest('button');
-    if (btn) {
-        btn.style.transform = 'scale(1.1)';
-        setTimeout(() => btn.style.transform = 'scale(1)', 150);
-    }
-    if (navigator.vibrate) navigator.vibrate(100);
-
-    // Сохраняем на сервер
-    const username = localStorage.getItem('vortex_logged_user');
-    if (username) {
-        fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/stats', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: username, stats: { claps: 1 } })
-        }).catch(e => console.log('Ошибка отправки хлопка:', e));
-    }
-}
+                                                                                                                                function voteCLAP() {
+                                                                                                                                    const btn = event.target.closest('button');
+                                                                                                                                        if (btn) {
+                                                                                                                                                btn.style.transform = 'scale(1.1)';
+                                                                                                                                                        setTimeout(() => btn.style.transform = 'scale(1)', 150);
+                                                                                                                                                            }
+                                                                                                                                                                
+                                                                                                                                                                    let claps = parseInt(localStorage.getItem('vortex_claps') || '0');
+                                                                                                                                                                        localStorage.setItem('vortex_claps', claps + 1);
+                                                                                                                                                                            
+                                                                                                                                                                                // Отправляем на сервер
+                                                                                                                                                                                    const username = localStorage.getItem('vortex_logged_user');
+                                                                                                                                                                                        if (username) {
+                                                                                                                                                                                                fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/stats', {
+                                                                                                                                                                                                            method: 'POST',
+                                                                                                                                                                                                                        headers: { 'Content-Type': 'application/json' },
+                                                                                                                                                                                                                                    body: JSON.stringify({ username: username, stats: { puks: 0, claps: 1 } })
+                                                                                                                                                                                                                                            }).catch(e => console.log('Сервер спит'));
+                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                        if (navigator.vibrate) navigator.vibrate(100);
+                                                                                                                                                                                                                                                            showToast('👏 Хлоп-хлоп! Голос засчитан!', 'success');
+                                                                                                                                                                                                                                                            }
 
 function playTootSound() {
-        const audio = new Audio('https://www.myinstants.com/media/sounds/party-horn.mp3');
+        const audio = new Audio('https://www.myinstants.com/en/instant/party-horn-thing/?utm_source=copy&utm_medium=share');
             audio.volume = 0.5;
+                
                 audio.play().catch(e => console.log('Звук не проигрался'));
                 }
 
