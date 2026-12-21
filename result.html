@@ -146,6 +146,15 @@ sessionStorage.removeItem('vortex_result_data');
 
     // ===== ПОЧИНКА ДОСТИЖЕНИЙ =====
 if (data && data.lyrics_analysis) {
+    // Отправляем на сервер, что песня проверена
+const username = localStorage.getItem('vortex_logged_user');
+if (username) {
+    fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/achievements', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, task_id: 'check_song' })
+    }).catch(e => console.log('Сервер спит'));
+}
     if (data.lyrics_analysis.is_clean) {
         let clean = parseInt(localStorage.getItem('vortex_clean') || '0') + 1;
         localStorage.setItem('vortex_clean', clean);
@@ -353,7 +362,15 @@ function animateCards() {
             document.getElementById('popupTitle').textContent = '📄 Текст песни';
             document.getElementById('popupBody').innerHTML = `
             <div class="popup-lyrics">${html.replace(/\n/g, '<br>')}</div>
-            <button class="popup-btn" onclick="downloadLyrics()" style="margin-top: 15px; background: #4CAF50; color: white;">📥 Скачать текст (.txt)</button>
+            <button class="popup-btn" onclick="downloadLyrics() // Триггер: скачивание текста
+const username = localStorage.getItem('vortex_logged_user');
+if (username) {
+    fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/achievements', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, task_id: 'download_lyrics' })
+    }).catch(e => console.log('Сервер спит'));
+}" style="margin-top: 15px; background: #4CAF50; color: white;">📥 Скачать текст (.txt)</button>
             <button class="popup-btn" onclick="runAiAnalysis()" style="margin-top: 10px; background: #6C5CE7; color: white;">🤖 Анализ от ИИ (бета)</button>
             <div id="aiResult" style="margin-top: 15px; color: #a78bfa; font-size: 14px;"></div>
             `;
@@ -429,6 +446,15 @@ function closeListenPopup(event) {
 }
 
 function runAiAnalysis() {
+    // Триггер: ИИ-анализ
+const username = localStorage.getItem('vortex_logged_user');
+if (username) {
+    fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/achievements', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, task_id: 'ai_analyze' })
+    }).catch(e => console.log('Сервер спит'));
+}
     const resultDiv = document.getElementById('aiResult');
     resultDiv.innerHTML = '⏳ ИИ думает... (это займет несколько секунд)';
     
