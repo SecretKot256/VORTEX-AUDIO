@@ -579,6 +579,36 @@ document.addEventListener('keydown', (e) => {
                                                                         }
                                                                         });
 
+async function renderProfileStats() {
+    let songs = parseInt(localStorage.getItem('vortex_songs') || '0');
+    let puks = parseInt(localStorage.getItem('vortex_puks') || '0');
+    let claps = parseInt(localStorage.getItem('vortex_claps') || '0');
+    let spent = parseInt(localStorage.getItem('vortex_spent_notes') || '0');
+
+    const username = localStorage.getItem('vortex_logged_user');
+    
+    if (username) {
+        try {
+            const res = await fetch(`${API_URL}/api/achievements?username=${username}`);
+            const data = await res.json();
+            if (data.success && data.stats) {
+                puks = Math.max(puks, data.stats.puks || 0);
+                claps = Math.max(claps, data.stats.claps || 0);
+            }
+        } catch (e) { }
+    }
+
+    const elSongs = document.getElementById('statSongs');
+    const elPuks = document.getElementById('statPuks');
+    const elClaps = document.getElementById('statClaps');
+    const elSpent = document.getElementById('statSpent');
+
+    if (elSongs) elSongs.textContent = songs;
+    if (elPuks) elPuks.textContent = puks;
+    if (elClaps) elClaps.textContent = claps;
+    if (elSpent) elSpent.textContent = spent;
+}
+
 // ========== ЗАПУСК ==========
 loadUser();
 syncAchievementsToServer();
