@@ -885,26 +885,6 @@ body {
     text-decoration: underline;
 }
 
-.info-popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: #1a1a1a;
-    padding: 30px;
-    border-radius: 16px;
-    border: 1px solid #333;
-    text-align: center;
-    font-size: 15px;
-    z-index: 400;
-    min-width: 280px;
-}
-
-.info-popup.show {
-    display: block;
-}
-
 /* Адаптив */
 @media (max-width: 480px) {
     .input-group {
@@ -1151,19 +1131,11 @@ body.light .burger-divider {
 }
 
 body.light .profile-btn,
-body.light .burger-btn {
-    background: rgba(255,255,255,0.9);
-    border-color: #ddd;
-}
 
 body.light .profile-btn:hover,
 body.light .burger-btn:hover {
     background: #f0f0f0;
     border-color: #6C5CE7;
-}
-
-body.light .burger-btn span {
-    background: #333;
 }
 
 body.light .profile-nickname {
@@ -1209,12 +1181,6 @@ body.light .leaderboard-btn:hover {
 body.light .profile-popup,
 body.light .shop-popup,
 body.light .popup-content,
-body.light .info-popup {
-    background: #fff;
-    border: 1px solid #e0e0e0;
-    color: #222;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-}
 
 body.light .stat-card,
 body.light .note-pack,
@@ -1246,12 +1212,6 @@ body.light .profile-close:hover {
     background: #e74c3c;
     border-color: #e74c3c;
     color: #fff;
-}
-
-body.light .info-popup {
-    background: #fff;
-    border-color: #ddd;
-    color: #222;
 }
 
 /* ========== КНОПКА ВЫБОРА МЕТОДА ========== */
