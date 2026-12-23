@@ -479,7 +479,7 @@ if (username) {
     const btn = event.target.closest('button');
     if (btn) { btn.style.transform = 'scale(0.9)'; setTimeout(() => btn.style.transform = 'scale(1)', 150); }
     
-    const audio = new Audio('https://www.myinstants.com/ru/instant/fart-button/');
+    const audio = new Audio('perfect-fart.mp3');
     audio.volume = 0.5;
     audio.play().catch(e => console.log('Звук не проигрался'));
     
@@ -490,7 +490,7 @@ function voteCLAP() {
     const btn = event.target.closest('button');
     if (btn) { btn.style.transform = 'scale(1.1)'; setTimeout(() => btn.style.transform = 'scale(1)', 150); }
     
-    const audio = new Audio('https://www.myinstants.com/ru/instant/crowd-clap/');
+    const audio = new Audio('applause_2.mp3');
     audio.volume = 0.5;
     audio.play().catch(e => console.log('Звук не проигрался'));
     
