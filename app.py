@@ -587,27 +587,6 @@ def ai_analyze():
         
     analysis = analyze_with_ai(lyrics)
     return jsonify({"success": True, "ai_analysis": analysis})
-
-    # ===== СТАТИСТИКА =====
-@app.route('/api/stats', methods=['POST'])
-def update_stats():
-    data = request.json
-    username = data.get('username')
-    stats = data.get('stats') # {'puks': 10, 'claps': 5}
-    
-    if not username or not stats:
-        return jsonify({"success": False, "message": "Нет данных"}), 400
-        
-    users = load_users()
-    if username in users:
-        if 'stats' not in users[username]:
-            users[username]['stats'] = {'puks': 0, 'claps': 0, 'spent_notes': 0}
-        
-        users[username]['stats']['puks'] += stats.get('puks', 0)
-        users[username]['stats']['claps'] += stats.get('claps', 0)
-        save_users(users)
-        return jsonify({"success": True})
-    return jsonify({"success": False, "message": "Юзер не найден"}), 404
     
 # ===== ЗАПУСК =====
 if __name__ == '__main__':
