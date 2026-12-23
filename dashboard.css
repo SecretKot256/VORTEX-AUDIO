@@ -1103,6 +1103,24 @@ body {
     background: #fff;
 }
 
+body.theme-neon { background: linear-gradient(135deg, #001a0d, #00331a); }
+body.theme-space { background: linear-gradient(135deg, #1a0010, #33001a); }
+body.theme-retro { background: linear-gradient(135deg, #1a1000, #332000); }
+
+body.theme-neon .submit-btn,
+body.theme-neon .radio-main-btn { background: #00FF88; }
+body.theme-space .submit-btn,
+body.theme-space .radio-main-btn { background: #FF0055; }
+body.theme-retro .submit-btn,
+body.theme-retro .radio-main-btn { background: #FFAA00; }
+
+body.theme-neon a,
+body.theme-neon .burger-item:hover { color: #00FF88; }
+body.theme-space a,
+body.theme-space .burger-item:hover { color: #FF0055; }
+body.theme-retro a,
+body.theme-retro .burger-item:hover { color: #FFAA00; }
+
 /* Светлая тема */
 body.light {
     background: #f5f5f5 !important;

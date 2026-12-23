@@ -240,6 +240,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+function changeUsername() {
+    const newUsername = document.getElementById('settingsUsername').value.trim();
+    if (!newUsername) { showToast('Введи юзернейм', 'warning'); return; }
+    
+    const notes = parseInt(localStorage.getItem('vortex_notes') || '0');
+    if (notes < 1) { showToast('Недостаточно нот!', 'error'); return; }
+    
+    localStorage.setItem('vortex_logged_user', newUsername);
+    localStorage.setItem('vortex_notes', notes - 1);
+    showToast('Юзернейм изменён!', 'success');
+    location.reload();
+}
+
+(function restoreColorTheme() {
+        const savedTheme = localStorage.getItem('vortex_theme_color') || 'default';
+            document.body.classList.remove('theme-neon', 'theme-space', 'theme-retro');
+                if (savedTheme !== 'default') {
+                        document.body.classList.add(`theme-${savedTheme}`);
+                            }
+                            })();
+
 // ========== ЗАПУСК ==========
 loadSettingsUser();
 restoreCheckboxes();

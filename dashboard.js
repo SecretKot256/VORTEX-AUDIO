@@ -609,6 +609,14 @@ async function renderProfileStats() {
     if (elSpent) elSpent.textContent = spent;
 }
 
+(function restoreColorTheme() {
+        const savedTheme = localStorage.getItem('vortex_theme_color') || 'default';
+            document.body.classList.remove('theme-neon', 'theme-space', 'theme-retro');
+                if (savedTheme !== 'default') {
+                        document.body.classList.add(`theme-${savedTheme}`);
+                            }
+                            })();
+
 // ========== ЗАПУСК ==========
 loadUser();
 syncAchievementsToServer();
