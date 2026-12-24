@@ -742,6 +742,10 @@ body.light .partners-title {
     color: #fff;
 }
 
+button[onclick*="vote"]:focus {
+        outline: none;
+        }
+
 /* Светлая тема */
 body.light .listen-popup {
     background: #fff;
