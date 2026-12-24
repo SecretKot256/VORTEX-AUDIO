@@ -477,11 +477,34 @@ if (username) {
 
     function votePUK() {
     const btn = event.target.closest('button');
-    if (btn) { btn.style.transform = 'scale(0.9)'; setTimeout(() => btn.style.transform = 'scale(1)', 150); }
+    if (btn) {
+        btn.style.transform = 'scale(0.9)';
+        setTimeout(() => btn.style.transform = 'scale(1)', 150);
+    }
     
+    // Звук (у тебя уже есть)
     const audio = new Audio('perfect-fart.mp3');
     audio.volume = 0.5;
     audio.play().catch(e => console.log('Звук не проигрался'));
+    
+    // Эмодзи (летит вверх)
+    const emoji = document.createElement('div');
+    emoji.textContent = '💨';
+    emoji.style.position = 'fixed';
+    emoji.style.left = (event.clientX - 10) + 'px';
+    emoji.style.top = (event.clientY - 10) + 'px';
+    emoji.style.fontSize = '24px';
+    emoji.style.pointerEvents = 'none';
+    emoji.style.transition = 'all 0.8s ease-out';
+    emoji.style.zIndex = '9999';
+    document.body.appendChild(emoji);
+    
+    setTimeout(() => {
+        emoji.style.top = (event.clientY - 100) + 'px';
+        emoji.style.opacity = '0';
+    }, 10);
+    
+    setTimeout(() => emoji.remove(), 800);
     
     // (без тоста)
 }
