@@ -261,6 +261,29 @@ function changeUsername() {
                             }
                             })();
 
+                            let adminClickCount = 0;
+
+                            function adminClick() {
+                                adminClickCount++;
+                                    if (adminClickCount >= 10) {
+                                            adminClickCount = 0;
+                                                    document.getElementById('adminOverlay').style.display = 'flex';
+                                                        }
+                                                        }
+
+                                                        function checkAdmin() {
+                                                            const login = document.getElementById('adminLogin').value.trim();
+                                                                const pass = document.getElementById('adminPass').value.trim();
+                                                                    if (login === 'S3cre1_K0t_ADMIN' && pass === 'Adm1n_Dud3') {
+                                                                            localStorage.setItem('vortex_is_admin', 'true');
+                                                                                    document.getElementById('adminOverlay').style.display = 'none';
+                                                                                            showToast('Добро пожаловать, админ!', 'success');
+                                                                                                    setTimeout(() => window.location.href = 'admin.html', 500);
+                                                                                                        } else {
+                                                                                                                showToast('Неверный логин или пароль', 'error');
+                                                                                                                    }
+                                                                                                                    }
+
 // ========== ЗАПУСК ==========
 loadSettingsUser();
 restoreCheckboxes();

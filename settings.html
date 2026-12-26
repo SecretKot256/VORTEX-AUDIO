@@ -242,7 +242,7 @@
                 <div class="setting-row">
                     <div class="setting-info">
                         <div class="setting-name">Версия</div>
-                        <div class="setting-hint">1.0.0 beta</div>
+                        <div class="setting-hint" id="versionHint" onclick="adminClick()" style="cursor: pointer;">1.0.0 beta</div>
                     </div>
                 </div>
 
@@ -263,6 +263,15 @@
 
         </div>
     </div>
+
+    <div id="adminOverlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: #1a1a1a; border: 1px solid #333; border-radius: 20px; padding: 30px; width: 320px;">
+        <h3 style="margin-bottom: 15px;">Вход для админа</h3>
+        <input type="text" id="adminLogin" placeholder="Логин" style="width: 100%; padding: 10px; margin-bottom: 10px; background: #111; border: 1px solid #333; border-radius: 8px; color: #fff;">
+        <input type="password" id="adminPass" placeholder="Пароль" style="width: 100%; padding: 10px; margin-bottom: 15px; background: #111; border: 1px solid #333; border-radius: 8px; color: #fff;">
+        <button onclick="checkAdmin()" style="width: 100%; padding: 12px; background: #6C5CE7; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Войти</button>
+    </div>
+</div>
 
     <script src="settings.js"></script>
     <script src="toast.js"></script>

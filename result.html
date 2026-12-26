@@ -352,45 +352,63 @@ function animateCards() {
 
         // ===== ПОКАЗ ТЕКСТА =====
         function showFullLyrics() {
-            const lyrics = data.lyrics || 'Текст не найден';
-            const bad = data.lyrics_analysis?.bad_words || [];
-            let html = lyrics;
-            bad.forEach(w => {
-                html = html.replace(new RegExp(`(${w})`, 'gi'), '<span class="bad-word">$1</span>');
-            });
+    const lyrics = data.lyrics || 'Текст не найден';
+    const bad = data.lyrics_analysis?.bad_words || [];
+    let html = lyrics;
+    bad.forEach(w => {
+        html = html.replace(new RegExp(`(${w})`, 'gi'), '<span class="bad-word">$1</span>');
+    });
 
-            document.getElementById('popupTitle').textContent = '📄 Текст песни';
-            document.getElementById('popupBody').innerHTML = `
-            <div class="popup-lyrics">${html.replace(/\n/g, '<br>')}</div>
-            <button class="popup-btn" onclick="downloadLyrics() // Триггер: скачивание текста
-const username = localStorage.getItem('vortex_logged_user');
-if (username) {
-    fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/achievements', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username, task_id: 'download_lyrics' })
-    }).catch(e => console.log('Сервер спит'));
-}" style="margin-top: 15px; background: #4CAF50; color: white;">📥 Скачать текст (.txt)</button>
-            <button class="popup-btn" onclick="runAiAnalysis()" style="margin-top: 10px; background: #6C5CE7; color: white;">🤖 Анализ от ИИ (бета)</button>
-            <div id="aiResult" style="margin-top: 15px; color: #a78bfa; font-size: 14px;"></div>
-            `;
-        }
+    document.getElementById('popupTitle').textContent = '📄 Текст песни';
+    document.getElementById('popupBody').innerHTML = `
+        <div class="popup-lyrics">${html.replace(/\n/g, '<br>')}</div>
+        <button class="popup-btn" onclick="downloadLyrics()" style="margin-top: 15px; background: #4CAF50; color: white;">📥 Скачать текст (.txt)</button>
+        <button class="popup-btn" onclick="runAiAnalysis()" style="margin-top: 10px; background: #6C5CE7; color: white;">🤖 Анализ от ИИ (бета)</button>
+        <div id="aiResult" style="margin-top: 15px; color: #a78bfa; font-size: 14px;"></div>
+    `;
+}
+
+function downloadLyrics() {
+    // Отправляем триггер на сервер
+    const username = localStorage.getItem('vortex_logged_user');
+    if (username) {
+        fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/achievements', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: username, task_id: 'download_lyrics' })
+        }).catch(e => console.log('Сервер спит'));
+    }
+
+    // Само скачивание текста
+    const lyrics = data.lyrics || 'Текст не найден';
+    const blob = new Blob([lyrics], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${data.title || 'lyrics'}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+}
 
         // ===== ПЕРЕВОД =====
         function translateLyrics() {
-            const lyrics = data.lyrics || '';
-            const lang = /[а-яё]/i.test(lyrics) ? 'ru' : /[áàâãéêíóôõúç]/i.test(lyrics) ? 'pt' : /[áéíóúñü]/i.test(lyrics) ? 'es' : 'en';
+    const lyrics = data.lyrics || '';
+    const lang = /[а-яё]/i.test(lyrics) ? 'ru' : /[áàâãéêíóôõúç]/i.test(lyrics) ? 'pt' : /[áéíóúñü]/i.test(lyrics) ? 'es' : 'en';
 
-            fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${lang}&tl=ru&dt=t&q=${encodeURIComponent(lyrics)}`)
-                .then(r => r.json())
-                .then(res => {
-                    let text = '';
-                    res[0].forEach(p => text += p[0]);
-                    document.getElementById('popupTitle').textContent = `🌐 Перевод (${lang.toUpperCase()} → RU)`;
-                    document.getElementById('popupBody').innerHTML = 
-                        `<div class="popup-lyrics">${text.replace(/\n/g, '<br>')}</div>`;
-                });
-        }
+    fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${lang}&tl=ru&dt=t&q=${encodeURIComponent(lyrics)}`)
+        .then(r => r.json())
+        .then(res => {
+            let text = '';
+            res[0].forEach(p => text += p[0]);
+            document.getElementById('popupTitle').textContent = `🌐 Перевод (${lang.toUpperCase()} → RU)`;
+            document.getElementById('popupBody').innerHTML = 
+                `<div class="popup-lyrics">${text.replace(/\n/g, '<br>')}</div>`;
+        })
+        .catch(() => {
+            document.getElementById('popupBody').innerHTML = '<p style="color: #e74c3c;">Ошибка перевода. Попробуй позже.</p>';
+        });
+}
+
 
         // ===== ПОДЕЛИТЬСЯ =====
         function shareResult() {
@@ -477,17 +495,11 @@ if (username) {
 
     function votePUK() {
     const btn = event.target.closest('button');
-    if (btn) {
-        btn.style.transform = 'scale(0.9)';
-        setTimeout(() => btn.style.transform = 'scale(1)', 150);
-    }
-    
-    // Звук (у тебя уже есть)
+    if (btn) { btn.style.transform = 'scale(0.9)'; setTimeout(() => btn.style.transform = 'scale(1)', 150); }
     const audio = new Audio('perfect-fart.mp3');
     audio.volume = 0.5;
     audio.play().catch(e => console.log('Звук не проигрался'));
-    
-    // Эмодзи (летит вверх)
+
     const emoji = document.createElement('div');
     emoji.textContent = '💨';
     emoji.style.position = 'fixed';
@@ -498,26 +510,36 @@ if (username) {
     emoji.style.transition = 'all 0.8s ease-out';
     emoji.style.zIndex = '9999';
     document.body.appendChild(emoji);
-    
-    setTimeout(() => {
-        emoji.style.top = (event.clientY - 100) + 'px';
-        emoji.style.opacity = '0';
-    }, 10);
-    
+    setTimeout(() => { emoji.style.top = (event.clientY - 100) + 'px'; emoji.style.opacity = '0'; }, 10);
     setTimeout(() => emoji.remove(), 800);
-    
-    // (без тоста)
+
+    // 👇 ВОТ ЭТОГО НЕ ХВАТАЛО
+    const username = localStorage.getItem('vortex_logged_user');
+    if (username) {
+        fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/stats', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: username, stats: { puks: 1, claps: 0 } })
+        }).catch(e => console.log('Сервер спит'));
+    }
 }
 
 function voteCLAP() {
     const btn = event.target.closest('button');
     if (btn) { btn.style.transform = 'scale(1.1)'; setTimeout(() => btn.style.transform = 'scale(1)', 150); }
-    
     const audio = new Audio('applause_2.mp3');
     audio.volume = 0.5;
     audio.play().catch(e => console.log('Звук не проигрался'));
-    
-    // (без тоста)
+
+    // 👇 ВОТ ЭТОГО НЕ ХВАТАЛО
+    const username = localStorage.getItem('vortex_logged_user');
+    if (username) {
+        fetch('https://vortex-audio-2ea62.containers.snapdeploy.app/api/stats', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: username, stats: { puks: 0, claps: 1 } })
+        }).catch(e => console.log('Сервер спит'));
+    }
 }
 
 function playTootSound() {

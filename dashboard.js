@@ -437,7 +437,8 @@ async function renderProfileAchievements() {
 
         // Если ачивка уже есть на сервере, считаем её открытой
         const unlocked = progress >= a.need || serverAch[a.id] === true;
-        const percent = Math.min((progress / a.need) * 100, 100);
+        const displayProgress = Math.min(progress, a.need);
+const percent = Math.min((displayProgress / a.need) * 100, 100);
         const isActive = activeAura === a.id;
 
         return `
