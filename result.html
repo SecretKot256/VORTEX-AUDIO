@@ -491,7 +491,8 @@ if (username) {
     })
     .catch(() => {
         resultDiv.innerHTML = 'Сервер недоступен'
-    })}
+    });
+}
 
     function votePUK() {
     const btn = event.target.closest('button');

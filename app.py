@@ -355,11 +355,7 @@ def update_achievement():
     save_users(users)
     
     stats = users[username].get('stats', {'puks': 0, 'claps': 0})
-    return jsonify({
-        "success": True, 
-        "achievements": users[username]['achievements'],
-        "stats": stats
-    })
+    return jsonify({"success": True, "message": "Ачивка обновлена"})
 
     # ===== СТАТИСТИКА =====
 @app.route('/api/stats', methods=['POST'])

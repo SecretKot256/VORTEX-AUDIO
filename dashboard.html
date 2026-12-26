@@ -59,12 +59,13 @@
         <a class="burger-item" href="faq.html">
             <span> FAQ</span>
         </a>
+
+        <a class="burger-item" href="radio.html">
+            <span>📻 Радио</span>
+            </a>
+
         <a class="burger-item" href="about.html">
             <span> О нас</span>
-        </a>
-
-        <a class="burger-item" href="wiki.html">
-            <span>📖 Вики</span>
         </a>
 
         <a class="burger-item" href="privacy.html">
@@ -117,47 +118,6 @@
             </div>
             <div class="progress-text">100 000 песен — промокод на скидку ВСЕХ наборов 25%</div>
         </div>
-
-        <button class="radio-main-btn" id="radioMainBtn" onclick="window.location.href='radio.html'">📻 Vortex Radio</button>
-
-        <!-- Кнопка выбора метода -->
-<div class="method-wrapper">
-    <button class="method-btn" id="methodBtn" onclick="toggleMethodPopup()">
-        <img src="genius-icon.png" class="method-icon" id="methodIcon" alt="LRCLIB">
-        <span id="methodName">Genius и LRCLIB</span>
-        <span class="method-arrow">▾</span>
-    </button>
-
-    <!-- Попап выбора -->
-    <div class="method-popup" id="methodPopup">
-        <button class="method-option active" data-method="genius" onclick="selectMethod('genius')">
-            <img src="genius-icon.png" class="method-option-icon" alt="LRCLIB">
-            <div>
-                <div class="method-option-title">Genius и LRCLIB</div>
-                <div class="method-option-sub">Поиск текста по названию</div>
-            </div>
-            <span class="method-check">✓</span>
-        </button>
-
-        <button class="method-option" data-method="mp3" onclick="selectMethod('mp3')">
-            <span class="method-option-icon" style="font-size:22px;"></span>
-            <div>
-                <div class="method-option-title">MP3</div>
-                <div class="method-option-sub">Загрузите файл</div>
-            </div>
-            <span class="method-check">✓</span>
-        </button>
-
-        <button class="method-option" data-method="streaming" onclick="selectMethod('streaming')">
-            <span class="method-option-icon" style="font-size:22px;"></span>
-            <div>
-                <div class="method-option-title">Стриминговые сервисы</div>
-                <div class="method-option-sub">Spotify, YouTube Music, Яндекс Музыка</div>
-            </div>
-            <span class="method-check">✓</span>
-        </button>
-    </div>
-</div>
 
         <!-- Форма -->
         <div class="input-group">
