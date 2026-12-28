@@ -10,8 +10,6 @@
 </head>
 <body>
 
-    <a href="dashboard.html" class="back-btn">← Назад</a>
-
     <!-- Чёрный загрузочный экран -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
@@ -293,8 +291,10 @@ function animateCards() {
                         <div id="lyricsText">${originalText.replace(/\n/g, '<br>')}</div>
                     </div>
 
-                    <button id="cleanerBtn" class="submit-btn" style="margin-bottom: 15px; font-size: 14px; padding: 10px 20px; width: 100%;">🧹 Очистить от матов</button>
+                    ${bad.length > 0 ? `<button id="cleanerBtn" class="submit-btn" style="margin-bottom: 15px; font-size: 14px; padding: 10px 20px; width: 100%;">🧹 Очистить от матов</button>` : ''}
                     <button class="popup-btn blue" onclick="translateLyrics()">🌐 Перевести</button>
+                    <button class="popup-btn" onclick="runAiAnalysis()" style="margin-top: 10px; background: #6C5CE7; color: white;">🤖 Анализ от ИИ (бета)</button>
+                    <div id="aiResult" style="margin-top: 15px; color: #a78bfa; font-size: 14px;"></div>
                 `;
 
                 // Логика для кнопки очистки

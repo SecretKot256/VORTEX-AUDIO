@@ -403,7 +403,7 @@ const percent = Math.min((displayProgress / a.need) * 100, 100);
                 </div>
                 <div style="text-align: right;">
                     <div style="font-size: 12px; color: #aaa; font-weight: bold; margin-bottom: 5px;">
-                        ${progress} / ${a.need}
+                        ${Math.min(progress, a.need)} / ${a.need}
                     </div>
                     ${unlocked ? `
                         <button onclick="toggleAura('${a.id}', '${a.color}')" 
